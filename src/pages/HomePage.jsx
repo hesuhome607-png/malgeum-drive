@@ -18,7 +18,6 @@ import LinearProgress from '@mui/material/LinearProgress'
 import { MAX_FILE_SIZE, STORAGE_LIMIT } from '../data/files.js'
 import { NAV_ITEMS } from '../data/navItems.js'
 import { formatBytes, getPath } from '../utils/fileUtils.js'
-import { supabase } from '../lib/supabase.js'
 
 const SIDEBAR_WIDTH = 264
 const ROOT = { id: 'root', name: '내 드라이브' }
@@ -176,11 +175,6 @@ function HomePage({ user }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  const handleSignOut = async () => {
-    const { error } = await supabase.auth.signOut()
-    if (error) setNotice(`로그아웃하지 못했어요. (${error.message})`)
-  }
-
   const handleTrash = (id) => {
     drive.moveToTrash(id)
     setNotice(`‘${byId.get(id)?.name}’을(를) 휴지통으로 옮겼어요.`)
@@ -237,13 +231,7 @@ function HomePage({ user }) {
         본문 바로가기
       </Box>
 
-      <AppHeader
-        query={query}
-        onQueryChange={setQuery}
-        onMenuClick={() => setMobileNavOpen(true)}
-        userEmail={user.email}
-        onSignOut={handleSignOut}
-      />
+      <AppHeader query={query} onQueryChange={setQuery} onMenuClick={() => setMobileNavOpen(true)} />
 
       <Box sx={{ display: 'flex' }}>
         <Box
@@ -286,7 +274,7 @@ function HomePage({ user }) {
           <Box>
             <Typography variant="h1">{mode === 'search' ? '검색' : viewLabel}</Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-              어디서 접속해도 그대로 열리는 나만의 클라우드 서랍이에요.
+              로그인 없이 바로 쓰는 나만의 클라우드 서랍이에요.
             </Typography>
           </Box>
 
@@ -295,8 +283,8 @@ function HomePage({ user }) {
           {mode === 'drive' && folderId === 'root' && (
             <>
               <Alert severity="info" variant="outlined" sx={{ borderRadius: 3, bgcolor: 'background.paper' }}>
-                올린 파일은 내 계정에만 안전하게 보관돼요. 파일 하나는 {formatBytes(MAX_FILE_SIZE)}까지 올릴 수
-                있어요.
+                이 브라우저에 연결된 내 드라이브예요. 다른 기기나 브라우저에서는 보이지 않고, 브라우저 데이터를
+                지우면 다시 찾을 수 없어요. 파일 하나는 {formatBytes(MAX_FILE_SIZE)}까지 올릴 수 있어요.
               </Alert>
               <StatCards
                 used={drive.usedBytes}

@@ -3,15 +3,13 @@ import Toolbar from '@mui/material/Toolbar'
 import IconButton from '@mui/material/IconButton'
 import InputBase from '@mui/material/InputBase'
 import Box from '@mui/material/Box'
-import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
-import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded'
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded'
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
 import CloudRoundedIcon from '@mui/icons-material/CloudRounded'
 
-function AppHeader({ query, onQueryChange, onMenuClick, userEmail, onSignOut }) {
+function AppHeader({ query, onQueryChange, onMenuClick }) {
   return (
     <AppBar
       position="sticky"
@@ -92,28 +90,6 @@ function AppHeader({ query, onQueryChange, onMenuClick, userEmail, onSignOut }) 
               <CloseRoundedIcon fontSize="small" />
             </IconButton>
           )}
-        </Box>
-
-        <Box sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            title={userEmail}
-            sx={{
-              display: { xs: 'none', lg: 'block' },
-              maxWidth: 220,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {userEmail}
-          </Typography>
-          <Tooltip title="로그아웃">
-            <IconButton aria-label="로그아웃" onClick={onSignOut}>
-              <LogoutRoundedIcon />
-            </IconButton>
-          </Tooltip>
         </Box>
       </Toolbar>
     </AppBar>
